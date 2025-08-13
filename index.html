@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Blog - Home</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Food Good</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Recipes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="video-background" style="height: 100vh;">
+            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/ZVhgcKr3lMU?autoplay=1&mute=1&loop=1&playlist=ZVhgcKr3lMU" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+        <h1>Welcome to the Food Blog</h1>
+        <p>Explore, Learn, and Taste the Joy of Cooking!</p>
+    </header>
+
+    <!-- Featured Recipes -->
+    <div id="featuredCarousel" class="carousel slide my-4" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="./assests/tran1.jpg" class="d-block" alt="Featured Dish 1">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Spaghetti Carbonara</h5>
+                    <p>Indulge in this creamy, cheesy Italian classic.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="./assests/tran2.jpg" class="d-block" alt="Featured Dish 2">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Grilled Chicken Salad</h5>
+                    <p>A perfect mix of protein and greens.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="./assests/tran3.jpg" class="d-block" alt="Featured Dish 3">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Chocolate Lava Cake</h5>
+                    <p>The ultimate dessert for chocolate lovers.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Blog Section -->
+    <div class="container my-5">
+        <h2 class="text-center">Latest Blog Posts</h2>
+        <div class="row" id="blog-posts">
+            <!-- Existing blog posts -->
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="./assests/images1.jpeg" class="card-img-top" alt="Blog Post 1">
+                    <div class="card-body">
+                        <h5 class="card-title">5 Tips for Perfect Pasta</h5>
+                        <p class="card-text">Master the art of cooking pasta with these simple tips.</p>
+                        <a href="#" class="btn btn-primary">Read More</a>
+                        <!-- Like Button -->
+                        <button class="btn btn-success mt-2" onclick="likeBlog(this)">Like</button>
+                        <!-- Dislike Button -->
+                        <button class="btn btn-danger mt-2" onclick="dislikeBlog(this)">Dislike</button>
+                    </div>
+                    <!-- Comment Box -->
+                    <div class="card-footer">
+                        <h6>Leave a comment</h6>
+                        <textarea class="form-control" placeholder="Write your comment here..." rows="2"></textarea>
+                        <button class="btn btn-primary mt-2" onclick="submitComment(this)">Submit Comment</button>
+                        <div class="comments-section mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Repeat for other blog posts... -->
+        </div>
+
+        <!-- Add Blog Post Form -->
+        <h3 class="text-center mt-5">Add New Blog Post</h3>
+        <form id="addBlogForm">
+            <div class="mb-3">
+                <label for="blogTitle" class="form-label">Title</label>
+                <input type="text" class="form-control" id="blogTitle" required>
+            </div>
+            <div class="mb-3">
+                <label for="blogImage" class="form-label">Image URL</label>
+                <input type="text" class="form-control" id="blogImage" required>
+            </div>
+            <div class="mb-3">
+                <label for="blogDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="blogDescription" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Add Blog</button>
+        </form>
+
+        <!-- Contact Form -->
+        <h3 class="text-center mt-5">Contact Us</h3>
+        <form id="contactForm">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="suggestion" class="form-label">Suggestion</label>
+                <textarea class="form-control" id="suggestion" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 Food Blog - All Rights Reserved</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Add Blog Logic
+        const blogPostsContainer = document.getElementById('blog-posts');
+        const addBlogForm = document.getElementById('addBlogForm');
+
+        addBlogForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const title = document.getElementById('blogTitle').value;
+            const image = document.getElementById('blogImage').value;
+            const description = document.getElementById('blogDescription').value;
+
+            // Create a new blog post
+            const newPost = document.createElement('div');
+            newPost.classList.add('col-md-4');
+            newPost.innerHTML = `
+                <div class="card">
+                    <img src="${image}" class="card-img-top" alt="Blog Post Image">
+                    <div class="card-body">
+                        <h5 class="card-title">${title}</h5>
+                        <p class="card-text">${description}</p>
+                        <a href="#" class="btn btn-primary">Read More</a>
+                        <!-- Like Button -->
+                        <button class="btn btn-success mt-2" onclick="likeBlog(this)">Like</button>
+                        <!-- Dislike Button -->
+                        <button class="btn btn-danger mt-2" onclick="dislikeBlog(this)">Dislike</button>
+                    </div>
+                    <!-- Comment Box -->
+                    <div class="card-footer">
+                        <h6>Leave a comment</h6>
+                        <textarea class="form-control" placeholder="Write your comment here..." rows="2"></textarea>
+                        <button class="btn btn-primary mt-2" onclick="submitComment(this)">Submit Comment</button>
+                        <div class="comments-section mt-3"></div>
+                    </div>
+                </div>
+            `;
+
+            // Append the new blog post to the blog posts container
+            blogPostsContainer.appendChild(newPost);
+
+            // Reset the form
+            addBlogForm.reset();
+        });
+
+        // Like Button Logic
+        function likeBlog(button) {
+            button.textContent = 'Liked';
+            button.disabled = true; // Disable the button after clicking
+        }
+
+        // Dislike Button Logic
+        function dislikeBlog(button) {
+            button.textContent = 'Disliked';
+            button.disabled = true; // Disable the button after clicking
+        }
+
+        // Comment Submission Logic
+        function submitComment(button) {
+            const commentBox = button.previousElementSibling;
+            const comment = commentBox.value.trim();
+
+            if (comment) {
+                // Create a new comment section
+                const commentSection = button.closest('.card-footer').querySelector('.comments-section');
+                const newComment = document.createElement('div');
+                newComment.classList.add('mt-2');
+                newComment.textContent = comment;
+
+                // Append the new comment below the post
+                commentSection.appendChild(newComment);
+                commentBox.value = ''; // Clear the comment box
+            } else {
+                alert('Please write a comment.');
+            }
+        }
+
+        // Contact Form Submission Logic
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            alert('Your suggestion has been submitted!');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
